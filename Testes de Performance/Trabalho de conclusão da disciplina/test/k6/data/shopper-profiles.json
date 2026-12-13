@@ -1,0 +1,12 @@
+[
+  { "firstName": "Ana", "lastName": "Ribeiro", "quantity": 1 },
+  { "firstName": "Bruno", "lastName": "Carvalho", "quantity": 2 },
+  { "firstName": "Camila", "lastName": "Teixeira", "quantity": 1 },
+  { "firstName": "Diego", "lastName": "Moraes", "quantity": 3 },
+  { "firstName": "Elisa", "lastName": "Fontes", "quantity": 1 },
+  { "firstName": "Fábio", "lastName": "Nogueira", "quantity": 2 },
+  { "firstName": "Gabriela", "lastName": "Pires", "quantity": 1 },
+  { "firstName": "Henrique", "lastName": "Barros", "quantity": 2 },
+  { "firstName": "Isabela", "lastName": "Duarte", "quantity": 1 },
+  { "firstName": "João", "lastName": "Cardoso", "quantity": 1 }
+]

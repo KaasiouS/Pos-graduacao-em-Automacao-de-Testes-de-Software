@@ -1,0 +1,183 @@
+time="2026-12-13T21:06:26Z" level=info msg="setup: 500 produtos disponíveis para a jornada de compra em http://localhost:3000" source=console
+time="2026-12-13T21:06:55Z" level=warning msg="Insufficient VUs, reached 120 active VUs and cannot initialize more" executor=ramping-arrival-rate scenario=navegacao_catalogo
+
+
+  █ THRESHOLDS 
+
+    checkout_duration
+    ✓ 'avg<400' avg=52.04ms
+
+    checkout_success
+    ✗ 'rate>0.99' rate=12.65%
+
+    checks
+    ✓ 'rate>0.95' rate=95.83%
+
+    http_req_duration
+    ✗ 'avg<400' avg=849.58ms
+
+      {endpoint:auth_login}
+      ✓ 'avg<400' avg=17.74ms
+
+      {endpoint:auth_me}
+      ✓ 'avg<400' avg=1.49ms
+
+      {endpoint:auth_register}
+      ✓ 'avg<400' avg=19.29ms
+
+      {endpoint:cart_add_item}
+      ✓ 'avg<400' avg=1.12ms
+
+      {endpoint:cart_get}
+      ✓ 'avg<400' avg=651.37µs
+
+      {endpoint:categories_list}
+      ✓ 'avg<400' avg=1.14ms
+
+      {endpoint:orders_create}
+      ✓ 'avg<400' avg=52.04ms
+
+      {endpoint:orders_list}
+      ✓ 'avg<400' avg=51.8ms
+
+      {endpoint:product_detail}
+      ✓ 'avg<400' avg=1.45ms
+
+      {endpoint:product_stock}
+      ✓ 'avg<400' avg=460.39µs
+
+      {endpoint:products_list}
+      ✗ 'avg<400' avg=1.6s
+
+      {endpoint:search_products}
+      ✗ 'avg<400' avg=1.84s
+
+    http_req_failed
+    ✗ 'rate<0.01' rate=4.10%
+
+      {endpoint:auth_login}
+      ✓ 'rate<0.01' rate=0.00%
+
+      {endpoint:auth_me}
+      ✓ 'rate<0.01' rate=0.00%
+
+      {endpoint:auth_register}
+      ✓ 'rate<0.01' rate=0.00%
+
+      {endpoint:cart_add_item}
+      ✓ 'rate<0.01' rate=0.00%
+
+      {endpoint:cart_get}
+      ✓ 'rate<0.01' rate=0.00%
+
+      {endpoint:categories_list}
+      ✓ 'rate<0.01' rate=0.00%
+
+      {endpoint:orders_create}
+      ✗ 'rate<0.01' rate=87.34%
+
+      {endpoint:orders_list}
+      ✗ 'rate<0.01' rate=50.86%
+
+      {endpoint:product_detail}
+      ✓ 'rate<0.01' rate=0.00%
+
+      {endpoint:product_stock}
+      ✓ 'rate<0.01' rate=0.00%
+
+      {endpoint:products_list}
+      ✓ 'rate<0.01' rate=0.00%
+
+      {endpoint:search_products}
+      ✓ 'rate<0.01' rate=0.00%
+
+    shopper_journey_duration
+    ✓ 'p(95)<8000' p(95)=2.18s
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 26722  187.548996/s
+    checks_succeeded...: 95.83% 25608 out of 26722
+    checks_failed......: 4.16%  1114 out of 26722
+
+    ✓ setup: API disponível
+    ✓ login: status 200
+    ✓ login: token JWT recebido
+    ✓ auth/me: status 200
+    ✓ auth/me: token pertence ao usuário cadastrado
+    ✓ produtos: status 200
+    ✓ produtos: resposta paginada
+    ✓ busca: status 200
+    ✓ busca: retorna lista de itens
+    ✓ cadastro: status 201
+    ✓ cadastro: e-mail retornado igual ao enviado
+    ✓ produto: status 200
+    ✓ produto: id corresponde ao solicitado
+    ✓ categorias: status 200
+    ✓ categorias: lista não vazia
+    ✓ estoque: status 200
+    ✓ estoque: quantidade numérica
+    ✓ carrinho: item adicionado (201)
+    ✓ carrinho: contém o produto
+    ✓ carrinho: status 200
+    ✗ pedido: criado (201)
+      ↳  12% — ✓ 51 / ✗ 352
+    ✗ pedido: status inicial PENDING
+      ↳  12% — ✓ 51 / ✗ 352
+    ✗ pedidos: status 200
+      ↳  49% — ✓ 198 / ✗ 205
+    ✗ pedidos: lista retornada
+      ↳  49% — ✓ 198 / ✗ 205
+
+    CUSTOM
+    checkout_duration................: avg=52.04ms  min=49.6ms   med=50.91ms  max=80.65ms p(90)=55.81ms  p(95)=60.63ms 
+    checkout_success.................: 12.65% 51 out of 403
+    registered_shoppers..............: 403    2.828465/s
+    server_errors....................: 557    3.909318/s
+    shopper_journey_duration.........: avg=1.85s    min=186ms    med=2.14s    max=2.25s   p(90)=2.17s    p(95)=2.18s   
+
+    HTTP
+    http_req_duration................: avg=849.58ms min=109.94µs med=50.93ms  max=2.54s   p(90)=2.5s     p(95)=2.5s    
+      { endpoint:auth_login }........: avg=17.74ms  min=7.62ms   med=16.44ms  max=52.12ms p(90)=17.42ms  p(95)=32.12ms 
+      { endpoint:auth_me }...........: avg=1.49ms   min=198.35µs med=485.85µs max=33.68ms p(90)=932.83µs p(95)=13.74ms 
+      { endpoint:auth_register }.....: avg=19.29ms  min=15.78ms  med=16.87ms  max=77.45ms p(90)=24.84ms  p(95)=37.75ms 
+      { endpoint:cart_add_item }.....: avg=1.12ms   min=317.79µs med=568.59µs max=18.29ms p(90)=788.83µs p(95)=1.02ms  
+      { endpoint:cart_get }..........: avg=651.37µs min=215.39µs med=379.92µs max=17.03ms p(90)=566.38µs p(95)=652.63µs
+      { endpoint:categories_list }...: avg=1.14ms   min=167.72µs med=326µs    max=26.86ms p(90)=847.86µs p(95)=5.97ms  
+      { endpoint:orders_create }.....: avg=52.04ms  min=49.6ms   med=50.91ms  max=80.65ms p(90)=55.81ms  p(95)=60.63ms 
+      { endpoint:orders_list }.......: avg=51.8ms   min=49.64ms  med=50.73ms  max=82.59ms p(90)=52.21ms  p(95)=61.78ms 
+      { endpoint:product_detail }....: avg=1.45ms   min=151.1µs  med=339.04µs max=44.72ms p(90)=3.57ms   p(95)=10.47ms 
+      { endpoint:product_stock }.....: avg=460.39µs min=109.94µs med=237.05µs max=32.14ms p(90)=375.69µs p(95)=457µs   
+      { endpoint:products_list }.....: avg=1.6s     min=49.63ms  med=2.49s    max=2.54s   p(90)=2.5s     p(95)=2.51s   
+      { endpoint:search_products }...: avg=1.84s    min=49.49ms  med=2s       max=2.03s   p(90)=2s       p(95)=2.01s   
+      { expected_response:true }.....: avg=883.73ms min=109.94µs med=51ms     max=2.54s   p(90)=2.5s     p(95)=2.5s    
+    http_req_failed..................: 4.10%  557 out of 13563
+      { endpoint:auth_login }........: 0.00%  0 out of 404
+      { endpoint:auth_me }...........: 0.00%  0 out of 404
+      { endpoint:auth_register }.....: 0.00%  0 out of 403
+      { endpoint:cart_add_item }.....: 0.00%  0 out of 403
+      { endpoint:cart_get }..........: 0.00%  0 out of 403
+      { endpoint:categories_list }...: 0.00%  0 out of 403
+      { endpoint:orders_create }.....: 87.34% 352 out of 403
+      { endpoint:orders_list }.......: 50.86% 205 out of 403
+      { endpoint:product_detail }....: 0.00%  0 out of 3319
+      { endpoint:product_stock }.....: 0.00%  0 out of 403
+      { endpoint:products_list }.....: 0.00%  0 out of 3108
+      { endpoint:search_products }...: 0.00%  0 out of 3506
+    http_reqs........................: 13563  95.19224/s
+
+    EXECUTION
+    dropped_iterations...............: 1512   10.612008/s
+    iteration_duration...............: avg=4.43s    min=430.18ms med=5.08s    max=7.63s   p(90)=5.59s    p(95)=6.15s   
+    iterations.......................: 3506   24.606945/s
+    vus..............................: 1      min=0            max=140
+    vus_max..........................: 140    min=50           max=140
+
+    NETWORK
+    data_received....................: 17 MB  120 kB/s
+    data_sent........................: 2.4 MB 17 kB/s
+
+
+
+time="2026-12-13T21:08:48Z" level=error msg="thresholds on metrics 'checkout_success, http_req_duration, http_req_duration{endpoint:products_list}, http_req_duration{endpoint:search_products}, http_req_failed, http_req_failed{endpoint:orders_create}, http_req_failed{endpoint:orders_list}' have been crossed"
