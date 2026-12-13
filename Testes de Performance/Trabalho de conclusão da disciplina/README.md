@@ -118,7 +118,8 @@ Trabalho de conclusão da disciplina/
 ## 4. Onde cada conceito foi aplicado
 
 ### 4.1 Ramp-up e ramp-down (`stages`)
-**Arquivo:** [`test/k6/config/options.js`](test/k6/config/options.js)
+**Arquivo:** [`test/k6/config/options.js`](test/k6/config/options.js)  
+**Linhas:** [`options.js (fechado)` L37-41](test/k6/config/options.js#L37-L41), [`options.js (aberto)` L55-59](test/k6/config/options.js#L55-L59)
 
 Os dois cenários usam `stages` com três fases: **ramp-up** de 0 até o alvo em `RAMP_UP`, **platô** em `PLATEAU` e **ramp-down** até 0 em `RAMP_DOWN`.
 - No cenário fechado (`jornada_de_compra`), o `target` é a quantidade de VUs (0 → 20 → 20 → 0).
@@ -132,51 +133,58 @@ stages: [
 ],
 ```
 
-### 4.2 Think time (`sleep`)
+### 4.2 Think time (`sleep`)  
 **Arquivos:** [`test/k6/helpers/think-time.js`](test/k6/helpers/think-time.js), [`test/k6/scenarios/shopper-journey.js`](test/k6/scenarios/shopper-journey.js), [`test/k6/scenarios/catalog-browsing.js`](test/k6/scenarios/catalog-browsing.js)
+**Linhas:** [`think-time.js` L5-7](test/k6/helpers/think-time.js#L5-L7), [`shopper-journey.js` L28](test/k6/scenarios/shopper-journey.js#L28), [`shopper-journey.js` L37](test/k6/scenarios/shopper-journey.js#L37), [`shopper-journey.js` L52](test/k6/scenarios/shopper-journey.js#L52), [`shopper-journey.js` L62](test/k6/scenarios/shopper-journey.js#L62), [`catalog-browsing.js` L15](test/k6/scenarios/catalog-browsing.js#L15), [`catalog-browsing.js` L21](test/k6/scenarios/catalog-browsing.js#L21)
 
 A função `thinkTime()` chama `sleep()` com um tempo **aleatório** entre `THINK_MIN` e `THINK_MAX`, simulando a pausa de uma pessoa entre uma ação e outra. Ela é chamada entre os grupos da jornada de compra (cadastro → catálogo → carrinho → pedido) e entre as páginas da navegação no catálogo, com um intervalo menor (0,2 s a 0,6 s).
-
+  
 ### 4.3 Checks
 **Arquivos:** [`test/k6/requests/*.requests.js`](test/k6/requests) e [`test/k6/main.test.js`](test/k6/main.test.js)
+**Linhas:** [`auth.requests.js` L7-10](test/k6/requests/auth.requests.js#L7-L10), [`auth.requests.js` L17-20](test/k6/requests/auth.requests.js#L17-L20), [`auth.requests.js` L26-29](test/k6/requests/auth.requests.js#L26-L29), [`catalog.requests.js` L14-17](test/k6/requests/catalog.requests.js#L14-L17), [`catalog.requests.js` L24-27](test/k6/requests/catalog.requests.js#L24-L27), [`cart.requests.js` L11-15](test/k6/requests/cart.requests.js#L11-L15), [`orders.requests.js` L9-12](test/k6/requests/orders.requests.js#L9-L12), [`main.test.js` L16](test/k6/main.test.js#L16), [`options.js` L68](test/k6/config/options.js#L68)
 
-Cada função de request valida a resposta com `check()`: o **status HTTP** e o **conteúdo** do corpo. Exemplos: o e-mail devolvido no cadastro é o mesmo enviado, o login retorna um token JWT, `/auth/me` identifica o usuário do token, o carrinho contém o produto adicionado e o pedido nasce com status `PENDING`. O `setup()` também usa um check para confirmar que a API está no ar. O threshold `checks: ['rate>0.95']` exige que pelo menos 95% dos checks passem.
+Cada função de request valida a resposta com `check()`: o **status HTTP** e o **conteúdo** do corpo. Exemplos: o e-mail devolvido no cadastro é o mesmo enviado, o login retorna um token JWT, `/auth/me` identifica o usuário do token, o carrinho contém o produto adicionado e o pedido nasce com status `PENDING`. O `setup()` também usa um check para confirmar que a API está no ar. O threshold `checks: ['rate>0.95']` exige que pelo menos 95% dos checks passem.  
 
 ### 4.4 Thresholds
 **Arquivo:** [`test/k6/config/options.js`](test/k6/config/options.js)
+**Linhas:** [`sloThresholds()` L20-27](test/k6/config/options.js#L20-L27), [`options.thresholds` L64-77](test/k6/config/options.js#L64-L77), [`tag endpoint` L10](test/k6/helpers/http-client.js#L10)
 
 Os thresholds traduzem o **SLO da API** em critérios de aprovação:
 - **Globais:** `http_req_duration: avg<400` e `http_req_failed: rate<0.01`.
-- **Por endpoint:** a função `sloThresholds()` cria automaticamente, para cada endpoint da lista `ENDPOINTS`, um threshold de latência média (`http_req_duration{endpoint:X}`) e um de taxa de erro (`http_req_failed{endpoint:X}`). Para isso, toda request recebe a tag `endpoint` em [`helpers/http-client.js`](test/k6/helpers/http-client.js). É assim que o teste aponta **exatamente qual endpoint** violou o SLO.
+- **Por endpoint:** a função `sloThresholds()` cria automaticamente, para cada endpoint da lista `ENDPOINTS`, um threshold de latência média (`http_req_duration{endpoint:X}`) e um de taxa de erro (`http_req_failed{endpoint:X}`). Para isso, toda request recebe a tag `endpoint` em [`helpers/http-client.js`](test/k6/helpers/http-client.js). É assim que o teste aponta **exatamente qual endpoint** violou o SLO.  
 - **Sobre métricas customizadas:** `checkout_duration`, `checkout_success` e `shopper_journey_duration`.
 
 ### 4.5 Geração dinâmica de dados únicos
 **Arquivo:** [`test/k6/helpers/test-data.js`](test/k6/helpers/test-data.js) (função `buildUniqueShopper`)
+**Linhas:** [`buildUniqueShopper()` L20-30](test/k6/helpers/test-data.js#L20-L30), [`uso no cadastro` L14](test/k6/scenarios/shopper-journey.js#L14)
 
 Cada iteração da jornada cadastra um **cliente novo** em `POST /auth/register`. A API recusa e-mails repetidos com `409`, então o e-mail e a senha são montados com:
 - `exec.scenario.iterationInTest`, um número de iteração único em toda a execução;
 - `Date.now()` em base 36;
-- um sufixo aleatório.
+- um sufixo aleatório.  
 
 O nome vem da massa de dados (ver 4.8) e os acentos são removidos do e-mail. Resultado: e-mails como `joao.cardoso.42mj3k9q1a8b2c@perf.k6.test`, nunca repetidos entre VUs nem entre execuções.
 
 ### 4.6 Reaproveitamento de dados de outra request
 **Arquivos:** [`test/k6/scenarios/shopper-journey.js`](test/k6/scenarios/shopper-journey.js), [`test/k6/scenarios/catalog-browsing.js`](test/k6/scenarios/catalog-browsing.js), [`test/k6/main.test.js`](test/k6/main.test.js)
+**Linhas:** [`token extraído` L21](test/k6/requests/auth.requests.js#L21), [`token reutilizado` L22-23](test/k6/scenarios/shopper-journey.js#L22-L23), [`header Authorization` L9](test/k6/helpers/http-client.js#L9), [`estoque → carrinho` L44-46](test/k6/scenarios/shopper-journey.js#L44-L46), [`listagem → detalhe` L18-22](test/k6/scenarios/catalog-browsing.js#L18-L22), [`setupData` L40](test/k6/scenarios/shopper-journey.js#L40)
 
 - **Token de autenticação:** `login()` extrai o `token` da resposta de `POST /auth/login`. Esse token vai no header `Authorization: Bearer` de `/auth/me`, `/cart/items`, `/cart`, `POST /orders` e `GET /orders`.
-- **Dados do cadastro:** o e-mail e a senha usados no cadastro são reaproveitados no login, e o check de `/auth/me` confirma que o token pertence ao usuário criado.
+- **Dados do cadastro:** o e-mail e a senha usados no cadastro são reaproveitados no login, e o check de `/auth/me` confirma que o token pertence ao usuário criado.  
 - **Estoque → carrinho:** a quantidade enviada ao carrinho é limitada pelo estoque retornado em `GET /products/:id/stock`.
 - **Listagem → detalhe:** no cenário aberto, o `id` de um produto retornado por `GET /products` é usado na request seguinte, `GET /products/:id`.
 - **`setup()` → VUs:** os IDs de produtos coletados no `setup()` são repassados aos VUs pelo parâmetro `setupData`.
 
-### 4.7 Variáveis de ambiente
+### 4.7 Variáveis de ambiente  
 **Arquivo:** [`test/k6/config/env.js`](test/k6/config/env.js)
+**Linhas:** [`env.js` L9-33](test/k6/config/env.js#L9-L33)
 
 Todas as configurações são lidas de `__ENV`, com valores padrão: URL da API, credenciais, VUs, taxa de chegada, durações, think time e limites do SLO. A lista completa está na [seção 2.3](#23-variáveis-de-ambiente-disponíveis). Com isso, o mesmo script roda em outro ambiente ou com outra carga sem alteração no código, por exemplo `k6 run -e BASE_URL=http://outro-host:3000 -e PEAK_VUS=50 test/k6/main.test.js`.
 
 ### 4.8 Massa de dados em arquivo externo com SharedArray (Data Driven Test)
 **Arquivos:** [`test/k6/helpers/test-data.js`](test/k6/helpers/test-data.js), [`test/k6/data/catalog-filters.json`](test/k6/data/catalog-filters.json), [`test/k6/data/shopper-profiles.json`](test/k6/data/shopper-profiles.json)
-
+**Linhas:** [`SharedArray` L6-12](test/k6/helpers/test-data.js#L6-L12), [`perfil sorteado` L13](test/k6/scenarios/shopper-journey.js#L13), [`filtro sorteado` L9](test/k6/scenarios/catalog-browsing.js#L9)
+  
 Dois arquivos JSON são lidos com `open()` dentro de um `new SharedArray(...)`. Assim, a massa é carregada **uma única vez** e compartilhada, somente para leitura, entre todos os VUs, o que economiza memória.
 - `catalog-filters.json` traz termo de busca, categoria e faixa de preço. Esses dados alimentam `GET /search/products` e `GET /products`.
 - `shopper-profiles.json` traz nome, sobrenome e quantidade a comprar. Esses dados alimentam o cadastro e o carrinho.
@@ -185,6 +193,7 @@ Cada iteração sorteia um registro com `pickRandom()`.
 
 ### 4.9 Função `setup`
 **Arquivo:** [`test/k6/main.test.js`](test/k6/main.test.js)
+**Linhas:** [`setup()` L14-35](test/k6/main.test.js#L14-L35), [`parâmetro setupData` L12](test/k6/scenarios/shopper-journey.js#L12)  
 
 O `setup()` roda **uma vez**, antes dos cenários:
 1. Verifica se a API está disponível (`GET /status`) e interrompe o teste com `fail()` se não estiver.
@@ -194,27 +203,31 @@ O `setup()` roda **uma vez**, antes dos cenários:
 
 ### 4.10 Métricas customizadas
 **Arquivo:** [`test/k6/metrics/custom-metrics.js`](test/k6/metrics/custom-metrics.js)
-
+**Linhas:** [`declaração` L4-16](test/k6/metrics/custom-metrics.js#L4-L16), [`checkout_*` L14-16](test/k6/requests/orders.requests.js#L14-L16), [`registered_shoppers` L21](test/k6/scenarios/shopper-journey.js#L21), [`shopper_journey_duration` L61](test/k6/scenarios/shopper-journey.js#L61)
+  
 | Métrica | Tipo | Onde é alimentada | Significado |
 |---|---|---|---|
 | `checkout_duration` | Trend | `requests/orders.requests.js` | Tempo de resposta do fechamento de pedido |
 | `checkout_success` | Rate | `requests/orders.requests.js` | % de pedidos criados com sucesso |
-| `shopper_journey_duration` | Trend | `scenarios/shopper-journey.js` | Tempo da jornada de compra somando só as requests, sem o think time |
+| `shopper_journey_duration` | Trend | `scenarios/shopper-journey.js` | Tempo da jornada de compra somando só as requests, sem o think time |  
 | `registered_shoppers` | Counter | `scenarios/shopper-journey.js` | Clientes cadastrados no teste |
 | `server_errors` | Counter | `requests/orders.requests.js` | Respostas 5xx recebidas nos endpoints de pedido |
 
 ### 4.11 Carga com modelo fechado (quantidade de usuários virtuais)
-**Arquivo:** [`test/k6/config/options.js`](test/k6/config/options.js) (cenário `jornada_de_compra`)
+**Arquivo:** [`test/k6/config/options.js`](test/k6/config/options.js) (cenário `jornada_de_compra`)  
+**Linhas:** [`jornada_de_compra` L33-44](test/k6/config/options.js#L33-L44)
 
 Usa o executor **`ramping-vus`**: a carga é definida pela **quantidade de VUs** simultâneos. Cada VU só começa uma nova iteração quando termina a anterior. Por isso, se a API fica lenta, o throughput cai, que é o comportamento de um sistema fechado.
 
 ### 4.12 Carga com modelo aberto (throughput)
 **Arquivo:** [`test/k6/config/options.js`](test/k6/config/options.js) (cenário `navegacao_catalogo`)
+**Linhas:** [`navegacao_catalogo` L48-61](test/k6/config/options.js#L48-L61)
 
 Usa o executor **`ramping-arrival-rate`**: a carga é definida pela **taxa de chegada** (iterações por segundo, com `timeUnit: '1s'`), independente do tempo de resposta. O k6 aloca VUs entre `preAllocatedVUs` e `maxVUs` para manter a taxa. Quando a API degrada e não há VUs livres, o k6 registra `dropped_iterations`, o que mostra que o sistema não sustentou a vazão pedida.
 
 ### 4.13 Modularização
 **Pasta:** [`test/k6/`](test/k6)
+**Linhas:** [`reexport dos módulos` L8-10](test/k6/main.test.js#L8-L10), [`exec` L35](test/k6/config/options.js#L35), [`exec` L50](test/k6/config/options.js#L50)
 
 O teste é dividido em módulos ES6 com responsabilidades separadas:
 - `config/`: o que e quanto executar (variáveis de ambiente, cenários, thresholds).
